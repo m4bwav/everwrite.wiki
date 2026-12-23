@@ -1,10 +1,10 @@
-`tells.py` is the checker the skill runs. It lives at `skills/everwrite/scripts/tells.py`, needs Python 3.9 or later and imports only the standard library. Every transcript here ran from a fresh clone of the repository on 2026-10-03. The runs used Windows 11 with Python 3.14.6 and again with 3.9.25, and both printed the same.
+`tells.py` is the checker the skill runs. It lives at `skills/everwrite/scripts/tells.py`, needs Python 3.9 or later and imports only the standard library. The transcripts ran on Windows 11 with Python 3.14 and 3.9, and both printed the same. All of them were run again with 1.8.0 on 2026-12-23.
 
 ## Usage
 
 <!-- outputs: skip (usage synopsis) -->
 ```text
-python tells.py [--max-words N] [--allow-dashes] [--wiki] [--json] [--list] [--fix-hidden] [paths ...]
+python tells.py [--max-words N] [--allow-dashes] [--wiki] [--extra] [--against ORIGINAL] [--json] [--list] [--fix-hidden] [paths ...]
 ```
 
 A path is a file, a directory or `-` for stdin. A directory is searched recursively for `.md` and `.txt` files, in sorted order; other files are ignored. Files are read as UTF-8, with a byte order mark allowed.
@@ -14,6 +14,8 @@ A path is a file, a directory or `-` for stdin. A directory is searched recursiv
 | `--max-words N` | Flags sentences longer than N words as weak `long-sentence` hits. The default is 30. |
 | `--allow-dashes` | Turns off the dash rule, for an author whose own writing uses dashes. |
 | `--wiki` | Treats each file name as the page title a GitHub wiki prints, and flags a first heading that repeats it. Files whose names start with `_` (the sidebar and footer) are left out of this rule. |
+| `--extra` | Adds two noisy checks for a slow edit: three negatives in a sentence, over ten words before the main verb. |
+| `--against ORIGINAL` | Compares the one file given with the text before the rewrite (`-` reads it from stdin) and lists the numbers, names, link targets and code that went missing or came in. |
 | `--json` | Prints the hits and the summary as JSON instead of lines. |
 | `--list` | Prints every rule with its severity and hint, then the stock-word list, and exits 0. |
 | `--fix-hidden` | Rewrites each file without invisible characters, with odd spaces turned into plain ones, then checks it. |
@@ -174,18 +176,37 @@ $ python skills/everwrite/scripts/tells.py --max-words 40 note.md
 tells: 0 strong, 0 weak, 37 words, 1 file(s)
 ```
 
+## --against
+
+`old.md` is the text before a rewrite, `new.md` the rewrite:
+
+```console
+$ python skills/everwrite/scripts/tells.py new.md --against old.md
+new.md:3: weak fact-added: 'https://example.com/guides' (code and links stay exactly as they are: not in the original)
+new.md:3: weak fact-added: 'parse(path)' (code and links stay exactly as they are: not in the original)
+old.md:3: weak fact-lost: '40 in: n 2.0 parses files up to 40 MB about twice as fast a' (in the original only: put it back, or say why it went)
+old.md:3: weak fact-lost: 'MB' (in the original only: put it back, or say why it went)
+old.md:3: weak fact-lost: 'Reyes' (in the original only: put it back, or say why it went)
+old.md:3: weak fact-lost: 'parse(path, strict=True)' (code and links stay exactly as they are: in the original only)
+tells: 0 strong, 0 weak, 18 words, 1 file(s)
+against old.md: 2 fact-added, 4 fact-lost, 0 short-form; 26 words, before 37
+```
+
+The hits are weak, so the exit code stays that of the prose check. The comparison is exact, which means it sees a missing number and not a swapped one. It says nothing about a lost `may`, `only` or `unless`; the skill asks the agent to look for those itself.
+
 ## Exit codes
 
 | Code | Meaning |
 |---|---|
 | 0 | No strong hits. Weak hits may still be listed. Also the code for `--list` and `--help`. |
 | 1 | At least one strong hit. |
-| 2 | Bad input: no path given, a path that does not exist, `--fix-hidden` with stdin, or an option argparse rejects. |
+| 2 | Bad input: no path given, a path that does not exist, `--fix-hidden` with stdin, `--against` without exactly one file and one other text, or an option argparse rejects. |
 
 ```console
 $ python skills/everwrite/scripts/tells.py
 usage: tells.py [-h] [--max-words MAX_WORDS] [--allow-dashes] [--wiki]
-                [--json] [--list] [--fix-hidden]
+                [--extra] [--against ORIGINAL] [--json] [--list]
+                [--fix-hidden]
                 [paths ...]
 $ echo $?
 2

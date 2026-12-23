@@ -51,7 +51,7 @@ The checker writes UTF-8. Windows PowerShell decodes a native command's piped ou
 
 ## Why does the plugin still say 1.0.0?
 
-The version number has not been raised since the first release, though the checker gained new rules after it. [Versions and upgrading](Versions-and-Upgrading) lists what changed and how to update.
+Your copy has not been updated since October 2026. [Versions and upgrading](Versions-and-Upgrading) lists what came after it and how to update.
 
 ## How does it stay current?
 

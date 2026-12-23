@@ -59,6 +59,16 @@ The skill's own notes recommend `--json` piped to a filter when only one categor
 
 Pipe it in with `-` as the path, as on [Commands](Commands#reading-stdin). That suits a chat reply or an email draft that never lands in a file; the skill's own tests checked agent replies the same way.
 
+## Checking a rewrite against what is in git
+
+After an agent has rewritten a file, compare it with the committed version:
+
+```sh
+git show HEAD:README.md | python skills/everwrite/scripts/tells.py README.md --against -
+```
+
+The hits named `fact-lost` stood only in the old text, those named `fact-added` stand only in the new one. [Commands](Commands#--against) shows the output.
+
 ## Quoting tells on purpose
 
 A style guide that lists phrases to avoid would fail its own check. Put the examples between lines holding only `<!-- tells: off -->` and `<!-- tells: on -->`:

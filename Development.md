@@ -8,7 +8,7 @@ The repository's rules for contributors and agents are in [AGENTS.md](https://gi
 - `skills/everwrite/evals/`: the eval cases (`evals.json`) and two fixtures.
 - `skills/everwrite/` evergreen files: `evergreen.json` (state and schedule), `RESEARCH.md`, `CHANGELOG.md`, `LEARNINGS.md`, `TESTS.md`, `MAINTENANCE.md`.
 - `.claude-plugin/`: `plugin.json`, `marketplace.json` and the directory icon.
-- `ai-docs/`: notes left by past work sessions (`INDEX.md`, `HANDOFF.md`, `log.md`, decisions).
+- `ai-docs/`: notes left by past work sessions (`INDEX.md`, `HANDOFF.md`, `log/`, decisions).
 
 ## Checks
 
@@ -16,14 +16,14 @@ The self-test is a plain `unittest` file with no dependencies:
 
 ```console
 $ python skills/everwrite/scripts/test_tells.py
-............................
+...................................................
 ----------------------------------------------------------------------
-Ran 28 tests in 0.967s
+Ran 51 tests in 9.498s
 
 OK
 ```
 
-The run time varies; 28 tests passed on Python 3.14.6 and 3.9.25 on 2026-10-03.
+The run time varies, and most of it goes to inputs built to be slow. The 51 tests passed on Python 3.14 and 3.9 on 2026-12-23.
 
 The repository's own prose must pass its checker. Weak hits are allowed; the exit code must be 0:
 
@@ -31,7 +31,7 @@ The repository's own prose must pass its checker. Weak hits are allowed; the exi
 $ python skills/everwrite/scripts/tells.py README.md AGENTS.md skills/everwrite/SKILL.md skills/everwrite/references
 ```
 
-On 2026-10-03 it ended with `tells: 0 strong, 8 weak, 1583 words, 4 file(s)` and exit code 0.
+On 2026-12-23 it ended with `tells: 0 strong, 9 weak, 1871 words, 4 file(s)` and exit code 0.
 
 ## CI
 
@@ -50,8 +50,8 @@ From AGENTS.md:
 
 ## The eval suite
 
-`evals/evals.json` holds eight cases: three triggers, two decoys that must not load the skill, two action cases and an outcome case. The last run (T-20260925-4, 2026-09-25) passed the 7 cases that existed then; `action-2` was added later and has not run. The runs were headless Claude Code sessions (`claude -p` with stream-json output, a fresh folder per run, hooks off). The skill's `LEARNINGS.md` (L-005) has the exact command. A run costs about 0.2 to 0.3 USD per case.
+`evals/evals.json` holds eight cases: three triggers, two decoys that must not load the skill, two action cases and an outcome case. The last full run (T-20260925-4, 2026-09-25) passed the 7 cases that existed then; `action-2` was added later and has not run. The trigger cases and decoys ran again on 2026-10-17 and passed (T-20261017-2). The runs were headless Claude Code sessions (`claude -p` with stream-json output, a fresh folder per run, hooks off). The skill's `LEARNINGS.md` (L-005) has the exact command. A run costs about 0.2 to 0.3 USD per case.
 
 ## Releasing
 
-There is no release process yet: changes go to `master`, and plugin users get them from there. The version in `.claude-plugin/plugin.json` has stayed at 1.0.0 since the first release (see [Versions and upgrading](Versions-and-Upgrading)).
+A change to the skill or the checker gets a new version in `plugin.json` and `.claude-plugin/plugin.json`, a release entry in the skill's `CHANGELOG.md`, a tag and a GitHub release. New rules or options raise the minor number, corrections and guidance the patch number (see [Versions and upgrading](Versions-and-Upgrading)).

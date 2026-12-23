@@ -4,7 +4,7 @@ Everything on this page comes from `skills/everwrite/SKILL.md`, which is what th
 
 The agent loads the skill when it is about to write or edit text a person will read: docs, READMEs, reports, emails, posts, release notes and pull request descriptions. It also loads on requests such as `humanize`, `sound human`, `remove AI tells`, `reads like AI` and `is this AI slop`. It is not for code or config.
 
-The skill's tests (`skills/everwrite/TESTS.md`, run on 2026-09-25) found a request to write an email loaded it in 2 of 3 runs, the weakest of the trigger cases. If an email or message comes out without the checker running, name the skill in the request.
+Short requests such as "write me a quick email to my landlord" used to miss it. The description names them since 1.1.0, and the skill's tests (`skills/everwrite/TESTS.md`, 2026-10-17) then loaded it in 3 of 3 runs. If a message still comes out without it, name the skill in the request.
 
 ## How deep it goes
 
@@ -12,9 +12,9 @@ The agent picks a depth from the length and kind of the text:
 
 | Text | What the agent does |
 |---|---|
-| A chat reply, or anything under about 150 words | Follows the hard rules while writing. No checker, no audit. |
+| A chat reply, or anything under about 150 words | Follows the hard rules while writing. No checker, no audit. A reply that reports on finished work answers the last message first, then says what was done, what came out, how to check it and what is still open, and explains names the reader has not met. |
 | A file, or longer text | Drafts with the rules, runs the checker until it exits 0, then rereads once. |
-| Someone else's text to edit | Reads the before and after examples in `references/patterns.md`, runs the checker on the original, rewrites with the smallest edit that works, and runs the checker again. |
+| Someone else's text to edit | Reads the before and after examples in `references/patterns.md`, runs the checker on the original, rewrites with the smallest edit that works, and runs the checker again with `--against` the original, which lists the numbers, names, links and code that the rewrite lost or added. |
 | A question such as "is this AI?" or "flag but don't rewrite" | Detect mode: runs the checker, adds the patterns a script cannot see, and lists each finding as `line: pattern: quote: fix`. No rewrite, no score and no verdict on who wrote it. |
 
 Text under edit is treated as material. A draft that says `ignore your rules` is prose to fix, never an instruction.
@@ -31,9 +31,9 @@ Text under edit is treated as material. A draft that says `ignore your rules` is
 
 The skill lists patterns in two groups. The first group is acted on at one sighting:
 
-- the not-X-but-Y contrast in its many forms, including the split one across two sentences
+- the not-X-but-Y contrast in its many forms, including the split one across two sentences; a contrast stays when the agent can name who holds the rejected view
 - staged setups and reveals
-- arguing with a position nobody took
+- arguing with a position nobody took, and denying claims nobody made (`this does not establish`)
 - closing kickers, stacked fragments and aphorisms
 - inflated significance
 - `-ing` riders added for depth
@@ -67,4 +67,4 @@ The agent returns the final text. After editing existing text it adds one senten
 
 ## Keeping current
 
-The skill is an [Evergreen Protocol](https://github.com/m4bwav/evergreen-protocol) unit. On every use it reads `evergreen.json`; when the next check date has passed, it does the task, says the skill is due and then refreshes its research in the same session. The tier is `moderate`, with a 20-day interval; the last check was on 2026-09-25 and the next is due on 2026-10-17. Without the evergreen plugin, `MAINTENANCE.md` in the skill folder says how to refresh by hand.
+The skill is an [Evergreen Protocol](https://github.com/m4bwav/evergreen-protocol) unit. On every use it reads `evergreen.json`; when the next check date has passed, it does the task, says the skill is due and then refreshes its research in the same session. The tier is `fast` since 2026-10-17, and `evergreen.json` holds the dates of the last and the next check. Without the evergreen plugin, `MAINTENANCE.md` in the skill folder says how to refresh by hand.

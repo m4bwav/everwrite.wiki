@@ -66,7 +66,7 @@ With the skill installed you rarely type this yourself. The agent runs the check
 - [What the checker flags](What-The-Checker-Flags): every category, which hits are strong, and what the checker skips.
 - [Commands](Commands): every option of `tells.py`, its exit codes and where each message goes.
 - [Recipes](Recipes): a pre-commit hook, a CI step, JSON output, stdin and wiki pages.
-- [Versions and upgrading](Versions-and-Upgrading): what changed since 1.0.0 and how to update each install.
+- [Versions and upgrading](Versions-and-Upgrading): what each release changed and how to update each install.
 - [FAQ](FAQ): watermarks, privacy, false positives and install errors.
 - [Development](Development): the self-test, the repository's own prose check, CI and the evergreen files.
 
@@ -76,4 +76,4 @@ With the skill installed you rarely type this yourself. The agent runs the check
 - [The skill's changelog](https://github.com/m4bwav/everwrite/blob/master/skills/everwrite/CHANGELOG.md)
 - [Issues](https://github.com/m4bwav/everwrite/issues)
 
-The current version is 1.0.0, first published on 2026-09-25. Later changes are on `master` under the same version number (see [Versions and upgrading](Versions-and-Upgrading)).
+The current version is 1.8.0 of 2026-12-23. [Versions and upgrading](Versions-and-Upgrading) lists what each release changed.
