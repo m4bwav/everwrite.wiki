@@ -2,7 +2,7 @@
 
 ## Strong and weak
 
-A strong hit is a pattern that almost never appears in text a person wrote with care. One strong hit makes the checker exit 1. A weak hit is listed for judgment and never changes the exit code: plenty of good human writing has a long sentence or a `rather than`. The two rates flag some human documents too. On texts nobody had used to set them, `contrast-rate` marked 5% of 777 design proposals written before 2023, and `disclaimer-rate` one of 524 proposals and papers.
+A strong hit is a pattern that almost never appears in text a person wrote with care. One strong hit makes the checker exit 1. A weak hit is listed for judgment and never changes the exit code: plenty of good human writing has a long sentence or a `rather than`. The two rates flag some human documents too. On texts nobody had used to set them, `contrast-rate` marked 5% of 777 design proposals written before 2023. `disclaimer-rate` marked one of 524 proposals and papers, and 2% of 579 court opinions, which have to say what evidence does not establish.
 
 ## What it reads and what it skips
 
@@ -26,7 +26,7 @@ Two checks are the exception and read every line, code included: `hidden-char` a
 | `residue` | strong | The chat wrapper: praise, offers, sign-offs, announcements of what follows, knowledge-cutoff lines, phrases that excuse missing sources. |
 | `markup` | strong | Citation markers and tracking parameters that chat apps leave in copied text. |
 | `placeholder` | strong | Unfilled template slots such as `[insert name]` or a date written `2026-xx-xx`. |
-| `contrast` | strong or weak | The not-X-but-Y family. The forms with `not just`, `more than just`, `doesn't mean ... It means` and negative listings are strong. A negative sentence followed by one starting `It ...` is weak. So is a `rather than` that opens a sentence, says how not to read something, sets one word against another or denies a flaw nobody named. |
+| `contrast` | strong or weak | The not-X-but-Y family. The forms with `not just`, `more than just`, `doesn't mean ... It means` and negative listings are strong. A negative sentence followed by one starting `It ...` is weak. So is a `rather than` that opens a sentence (unless the sentence weighs an option with `could`, `would`, `instead` or the like), says how not to read something, sets one word against another or denies a flaw nobody named. |
 | `contrast-rate` | weak | Once per file: `rather than` and `, not Y` together over 1.5 times per 1,000 words, from three uses and 300 words up, with the line numbers. |
 | `disclaimer-rate` | weak | Once per file: `does not establish`, `should not be read as`, `we do not claim` and their kin over 0.3 times per 1,000 words, from two uses and 300 words up. |
 | `setup` | strong or weak | Staged openers, reveals with a colon, staged candor and arguing with a position nobody took. `Why it matters` and the like are weak. |

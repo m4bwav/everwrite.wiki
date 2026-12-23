@@ -192,7 +192,7 @@ tells: 0 strong, 0 weak, 18 words, 1 file(s)
 against old.md: 2 fact-added, 4 fact-lost, 0 short-form; 26 words, before 37
 ```
 
-The hits are weak, so the exit code stays that of the prose check. The comparison is exact, which means it sees a missing number and not a swapped one. It says nothing about a lost `may`, `only` or `unless`; the skill asks the agent to look for those itself.
+The hits are weak, so the exit code stays that of the prose check. The comparison asks one thing: does this number, name, link or piece of code stand anywhere in the other text? So it can miss a small number that was changed. In a test on 759 texts, one number raised by one was named for 27% of single digits, 70% of two-digit numbers and 84% of longer ones. The new value stood somewhere else in the others. Signs, units, currencies and numbers written as words are not compared, and neither are names with a single capital in headings and tables. It says nothing about a lost `may`, `only` or `unless`; the skill asks the agent to look for those itself.
 
 ## Exit codes
 

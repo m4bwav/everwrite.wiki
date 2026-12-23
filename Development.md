@@ -31,7 +31,7 @@ The repository's own prose must pass its checker. Weak hits are allowed; the exi
 $ python skills/everwrite/scripts/tells.py README.md AGENTS.md skills/everwrite/SKILL.md skills/everwrite/references
 ```
 
-On 2026-12-23 it ended with `tells: 0 strong, 9 weak, 1871 words, 4 file(s)` and exit code 0.
+On 2026-12-23 it ended with `tells: 0 strong, 9 weak, 1880 words, 4 file(s)` and exit code 0.
 
 ## CI
 
